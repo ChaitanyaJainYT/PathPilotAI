@@ -348,7 +348,11 @@ docker compose ps
 
 ### Backend (Windows PowerShell)
 
-```
+### Part 1 — Backend (Windows PowerShell, window #1)
+
+Open a new PowerShell window and run these three lines, one at a time:
+
+```powershell
 cd C:\Users\<you>\...\PathPilotAI\backend
 .\.venv\Scripts\Activate.ps1
 uvicorn main:app --reload --port 8000
@@ -360,9 +364,9 @@ uvicorn main:app --reload --port 8000
 - Verify: browser → `http://localhost:8000/docs` (interactive API documentation, auto-generated
   by FastAPI — your probably-first taste of Swagger).
 
-### Frontend (a second Windows PowerShell)
+### Part 2 — Frontend (a second Windows PowerShell, window #2)
 
-```
+```powershell
 cd C:\Users\<you>\...\PathPilotAI\frontend
 npm install
 npm run dev
@@ -373,26 +377,43 @@ npm run dev
   `/api/*` requests to `localhost:8000` (the backend) — so the browser talks to *one* origin and
   Vite forwards to FastAPI. That's the `server.proxy` block in `vite.config.ts`.
 
-### End-to-end test
+Success looks like:
+```
+VITE v6.x.x  ready in ~1s
+Local: http://localhost:5173/
+```
 
-Browser → `http://localhost:5173` → type `DEL` → `MAA` (sample cities in the Phase-1 graph) →
-**Find Route**. The arrow: React (`fetch` in `src/api.ts`) → Vite proxy → FastAPI
-(`/api/v1/routes`) → NetworkX graph search → JSON back to the UI.
+### Part 3 — Test the whole chain
+
+1. Browser → http://localhost:5173 (the UI page)
+2. Type `DEL` as origin, `MAA` as destination, click **Find Route**
+3. The card shows the best route (DEL → CCU → MAA, with legs, costs, durations)
+
+The chain you just triggered: **browser → Vite (5173) → FastAPI (8000) → graph engine → JSON back**.
+Search the same route twice and watch the badge change from `source: graph` to `source: cache`
+(that's Redis working).
+
+> **What "works" vs. "not yet" in Phase 1:** routes and costs come from a *hardcoded sample graph*
+> (`backend/app/graph/sample_data.py`) — no real airlines yet. Live flight pricing via the Duffel
+> API is the next milestone (Task 1.2).
 
 ---
 
 ## 11. Daily workflow — how to start everything
 
-Your PC rebooted? This brings it all back:
+Your PC rebooted? This brings it all back (the commands are *idempotent* — running them again is
+always safe):
 
-| # | Where | Command |
-| :--- | :--- | :--- |
-| 1 | Ubuntu terminal | `docker compose up -d` (idempotent — safe to re-run) |
-| 2 | PowerShell | `cd backend` → `.\.venv\Scripts\Activate.ps1` → `uvicorn main:app --reload --port 8000` |
-| 3 | PowerShell | `cd frontend` → `npm run dev` |
+| # | Window | Command | Needed every time? |
+| :--- | :--- | :--- | :--- |
+| 1 | Ubuntu terminal | `docker compose up -d` | yes |
+| 2 | PowerShell #1 | `cd backend` → `Activate.ps1` → `uvicorn main:app --reload --port 8000` | yes (venv activation per window) |
+| 3 | PowerShell #2 | `cd frontend` → `npm run dev` | yes |
+| — | — | `npm install` | **no** — first time only |
+| — | — | `copy .env.example .env` | **no** — first time only |
 
-Stop only what you're done with; or tear down containers with `docker compose down`. (Volumes —
-your data — persist until you use `down -v`, which deletes them.)
+To stop: `Ctrl+C` in each app window; tear down containers with `docker compose down` (your
+database data survives — only `down -v` deletes the volumes).
 
 ---
 
