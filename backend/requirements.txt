@@ -1,0 +1,25 @@
+fastapi>=0.115
+uvicorn[standard]>=0.34
+pydantic>=2.12
+pydantic-settings>=2.7
+python-dotenv>=1.0
+
+# Graph & route engine (Phase 1)
+networkx==3.4.2
+pandas==2.2.3
+
+# Caching layer (local Redis mirrors Upstash)
+redis==5.2.1
+
+# External APIs
+httpx==0.28.1
+
+# Temporal workflow orchestration (Phase 2)
+temporalio==1.7.0
+
+# Agentic automation (Phase 3)
+playwright==1.52.0
+browser-use==0.13.7
+
+# Real-time streaming to the UI (Phase 4)
+websockets>=15.0
