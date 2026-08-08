@@ -346,7 +346,22 @@ docker compose ps
 
 ## 10. Step 6 — Run the application
 
-### Backend (Windows PowerShell)
+> **State note (after the reset):** the app code was wiped to a blank slate, so the steps below
+> apply **once you've rebuilt** `backend/main.py` and your UI. The *environment* steps in this
+> guide (WSL, Docker, venv, npm) are all still valid and untouched.
+>
+> **Framework update:** the UI now uses **Next.js** (scaffolded with `create-next-app`) instead of
+> Vite — dev server on **port 3000** (not 5173), started with `npm run dev` from `frontend/`.
+> The `/api/*` → `localhost:8000` proxy lives in `frontend/next.config.ts` (`rewrites`).
+
+> **You don't need to understand every line of code to run the app.** Treat this section like a
+> checklist: three parts, each in its own terminal window. You will *not* remember the commands
+> at first — that's normal, that's what this document is for. The mental model to hold onto is
+> just two sentences:
+> - The **backend** is a Python program listening on port **8000** (it answers questions about routes).
+> - The **frontend** is a JavaScript program listening on port **3000** (it shows the page in your browser).
+>
+> Each needs **its own terminal window**, and both terminals must stay open while you work.
 
 ### Part 1 — Backend (Windows PowerShell, window #1)
 
@@ -368,28 +383,26 @@ uvicorn main:app --reload --port 8000
 
 ```powershell
 cd C:\Users\<you>\...\PathPilotAI\frontend
-npm install
 npm run dev
 ```
 
-- `npm install` reads `package.json` and downloads all the UI's dependencies into `node_modules`.
-- `npm run dev` starts Vite, the dev server that compiles React on the fly and **proxies**
-  `/api/*` requests to `localhost:8000` (the backend) — so the browser talks to *one* origin and
-  Vite forwards to FastAPI. That's the `server.proxy` block in `vite.config.ts`.
+- `npm run dev` starts the Next.js dev server (port 3000), which compiles React on the fly and
+  **proxies** `/api/*` requests to `localhost:8000` (the backend) — so the browser talks to *one*
+  origin and Next forwards to FastAPI. That's the `rewrites` block in `next.config.ts`.
 
 Success looks like:
 ```
-VITE v6.x.x  ready in ~1s
-Local: http://localhost:5173/
+▲ Next.js 16.x.x
+- Local: http://localhost:3000
 ```
 
 ### Part 3 — Test the whole chain
 
-1. Browser → http://localhost:5173 (the UI page)
+1. Browser → http://localhost:3000 (the UI page)
 2. Type `DEL` as origin, `MAA` as destination, click **Find Route**
 3. The card shows the best route (DEL → CCU → MAA, with legs, costs, durations)
 
-The chain you just triggered: **browser → Vite (5173) → FastAPI (8000) → graph engine → JSON back**.
+The chain you just triggered: **browser → Next.js (3000) → FastAPI (8000) → graph engine → JSON back**.
 Search the same route twice and watch the badge change from `source: graph` to `source: cache`
 (that's Redis working).
 

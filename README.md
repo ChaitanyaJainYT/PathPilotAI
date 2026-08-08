@@ -6,13 +6,12 @@ See [PathPilot_AI_Technical_Specification.md](./PathPilot_AI_Technical_Specifica
 and [learnings/environment-setup-guide.md](./learnings/environment-setup-guide.md) for the step-by-step
 setup walkthrough.
 
-## Current state: infrastructure ready, website blank
+## Current state: infrastructure ready, website being built
 
-The **environment is fully set up** (see "Local Setup" below) but **all application code has been
-removed** so the website can be built from scratch:
-
-- `frontend/index.html` — a blank HTML page, your starting point for the UI
-- `backend/` — empty of code (only Python setup remains: `requirements.txt` + `.venv`)
+- **Infrastructure:** fully set up and running (see table below)
+- **Frontend:** Next.js (React + Tailwind + TypeScript) scaffolded at `frontend/` — dev server on
+  **port 3000**, `/api/*` proxied to the FastAPI backend
+- **Backend:** no app code yet (Python setup kept: `requirements.txt` + `.venv`)
 
 ## Infrastructure (kept and working)
 
@@ -45,23 +44,23 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-### 3. Preview the blank UI
+### 3. Frontend (Next.js)
 
-The blank `index.html` doesn't need npm/Vite. Serve the folder with a simple static server
-(Python is enough) so it loads over HTTP:
+Dependencies were installed during scaffolding. Start the dev server:
 
 ```bash
 cd frontend
-python -m http.server 5173
+npm run dev
 ```
 
-Or just double-click `index.html` to open it directly in a browser.
+Open http://localhost:3000. Requests to `/api/*` from the UI are proxied to the FastAPI backend
+on port 8000 (configured in `frontend/next.config.ts` → `rewrites`).
 
 ## Tech Stack (target, from the spec)
 
 | Layer | Tool |
 | :--- | :--- |
-| Frontend | React (Vite) + Tailwind CSS — to be scaffolded |
+| Frontend | Next.js (React + Tailwind + TypeScript) — scaffolded, building |
 | API Gateway | FastAPI (Python 3.11+) — to be scaffolded |
 | Workflows | Temporal.io (self-hosted via Docker) — infra ready |
 | Graph routing | NetworkX |
@@ -76,7 +75,7 @@ Or just double-click `index.html` to open it directly in a browser.
 - **Phase 1 (Graph engine):** to be rebuilt from scratch
 - **Phase 2 (Temporal workflows):** infra in compose; workflow code pending
 - **Phase 3 (Agentic automation):** browser-use/playwright in requirements; integration pending
-- **Phase 4 (UI + live handoff):** blank slate — build it up
+- **Phase 4 (UI + live handoff):** Next.js starter page — build it up
 
 ## Safety Guardrails (Technical Spec §5.2)
 
