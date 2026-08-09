@@ -2,7 +2,7 @@ export default function Home() {
   return (
     <div className="flex-1 overflow-y-auto p-4 lg:p-gutter-desktop custom-scrollbar w-full max-w-[1600px] mx-auto">
       {/* Search Module */}
-      <div className="glass-panel rounded-xl p-6 mb-stack-gap-md relative z-10">
+      <div className="glass-panel rounded-xl p-6 mb-stack-gap-md relative z-10 animate-fade-up">
         <div className="flex flex-col gap-4">
           {/* Inputs Row */}
           <div className="flex flex-col md:flex-row gap-4">
@@ -46,13 +46,13 @@ export default function Home() {
               />
             </div>
             <div className="flex items-center gap-2 bg-surface-container/30 p-1 rounded-full border border-white/5">
-              <button className="flex items-center gap-2 px-4 py-2 rounded-full bg-primary-fixed-dim/10 text-primary-fixed-dim border border-primary-fixed-dim/30 shadow-[0_4px_12px_rgba(0,219,233,0.1)] transition-all">
+              <button className="flex items-center gap-2 px-4 py-2 rounded-full bg-primary-fixed-dim/10 text-primary-fixed-dim border border-primary-fixed-dim/30 shadow-[0_4px_12px_rgba(0,219,233,0.1)] transition-all active:scale-95" data-sfx="toggle">
                 <span className="material-symbols-outlined text-[18px]">flight</span>
               </button>
-              <button className="flex items-center gap-2 px-4 py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all">
-                <span className="material-symbols-outlined text-[18px]">train</span>
-              </button>
-              <button className="flex items-center gap-2 px-4 py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all">
+<button className="flex items-center gap-2 px-4 py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all active:scale-95" data-sfx="toggle">
+                  <span className="material-symbols-outlined text-[18px]">train</span>
+                </button>
+                <button className="flex items-center gap-2 px-4 py-2 rounded-full text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-all active:scale-95" data-sfx="toggle">
                 <span className="material-symbols-outlined text-[18px]">directions_car</span>
               </button>
             </div>
@@ -63,7 +63,7 @@ export default function Home() {
       {/* Results List */}
       <div className="flex flex-col gap-3">
         {/* Card 1 */}
-        <div className="glass-panel hover:border-white/20 transition-all rounded-lg p-4 group cursor-pointer relative overflow-hidden">
+        <div className="glass-panel hover:border-white/20 transition-all rounded-lg p-4 group cursor-pointer relative overflow-hidden animate-fade-up hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.4)]" style={{ animationDelay: "120ms" }}>
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.02] to-transparent -translate-x-full group-hover:animate-shimmer"></div>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-6 flex-1">
@@ -92,7 +92,7 @@ export default function Home() {
             </div>
             <div className="flex flex-col items-end gap-2 ml-4 border-l border-white/10 pl-6">
               <div className="font-headline-lg text-2xl text-on-surface tracking-tight">$1,240</div>
-              <button className="px-4 py-1.5 rounded bg-primary-fixed-dim text-[#050505] font-label-caps text-[11px] uppercase hover:brightness-110 transition-all font-medium">
+              <button className="px-4 py-1.5 rounded bg-primary-fixed-dim text-[#050505] font-label-caps text-[11px] uppercase hover:brightness-110 transition-all font-medium active:scale-95" data-sfx="click">
                 Select
               </button>
             </div>
@@ -100,7 +100,7 @@ export default function Home() {
         </div>
 
         {/* Card 2 */}
-        <div className="glass-panel hover:border-white/20 transition-all rounded-lg p-4 group cursor-pointer relative overflow-hidden">
+        <div className="glass-panel hover:border-white/20 transition-all rounded-lg p-4 group cursor-pointer relative overflow-hidden animate-fade-up hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(0,0,0,0.4)]" style={{ animationDelay: "220ms" }}>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-6 flex-1">
               <div className="w-12 h-12 rounded bg-white/5 flex items-center justify-center border border-white/10">
@@ -129,7 +129,7 @@ export default function Home() {
             </div>
             <div className="flex flex-col items-end gap-2 ml-4 border-l border-white/10 pl-6">
               <div className="font-headline-lg text-2xl text-on-surface tracking-tight">$985</div>
-              <button className="px-4 py-1.5 rounded bg-white/10 text-on-surface border border-white/10 font-label-caps text-[11px] uppercase hover:bg-white/20 transition-all font-medium">
+              <button className="px-4 py-1.5 rounded bg-white/10 text-on-surface border border-white/10 font-label-caps text-[11px] uppercase hover:bg-white/20 transition-all font-medium active:scale-95" data-sfx="click">
                 Select
               </button>
             </div>
