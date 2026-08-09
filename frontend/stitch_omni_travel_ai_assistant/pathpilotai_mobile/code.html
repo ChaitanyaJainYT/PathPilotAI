@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PathPilotAI - AI Booking</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;700&amp;family=Jetbrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {error: "#ffb4ab", "tertiary-container": "#00a574", "tertiary-fixed-dim": "#45dfa4", outline: "#8d90a0", "on-secondary-fixed-variant": "#5a00c6", secondary: "#d2bbff", "on-background": "#dce2f6", "secondary-fixed-dim": "#d2bbff", "surface-container-lowest": "#070e1c", "on-primary-container": "#00236d", "primary-fixed": "#dce1ff", "secondary-fixed": "#eaddff", "inverse-surface": "#dce2f6", "on-error": "#690005", tertiary: "#45dfa4", "outline-variant": "#434654", "surface-container": "#19202e", "secondary-container": "#6001d1", "on-tertiary": "#003825", "on-primary-fixed": "#00164d", "on-secondary": "#3f008e", "surface-container-highest": "#2e3544", "on-tertiary-fixed": "#002114", "surface-tint": "#b5c4ff", "on-primary-fixed-variant": "#003cad", "on-primary": "#00297b", "surface-bright": "#323949", primary: "#b5c4ff", "primary-fixed-dim": "#b5c4ff", "error-container": "#93000a", "surface-variant": "#2e3544", "on-secondary-fixed": "#25005a", "inverse-on-surface": "#2a3040", "on-error-container": "#ffdad6", background: "#0c1321", "on-tertiary-fixed-variant": "#005137", "primary-container": "#648aff", "surface-dim": "#0c1321", "on-tertiary-container": "#003120", "on-surface": "#dce2f6", "inverse-primary": "#1a53d6", "on-surface-variant": "#c3c5d7", "surface-container-high": "#232a39", "tertiary-fixed": "#68fcbf", "surface-container-low": "#151b2a", "on-secondary-container": "#c9aeff", surface: "#0c1321"}, borderRadius: {DEFAULT: "0.25rem", lg: "0.5rem", xl: "0.75rem", full: "9999px"}, spacing: {"container-margin-mobile": "20px", "stack-gap-lg": "40px", "stack-gap-md": "24px", "container-margin-desktop": "80px", base: "8px", "stack-gap-sm": "12px", "gutter-desktop": "24px"}, fontFamily: {"label-caps": ["JetBrains Mono"], "headline-lg": ["Geist"], "body-base": ["Geist"], "headline-xl": ["Geist"], "body-sm": ["Geist"], "ai-monospaced": ["JetBrains Mono"], "headline-lg-mobile": ["Geist"], headline: ["Geist"], display: ["Geist"], body: ["Geist"], label: ["Jetbrains Mono"]}, fontSize: {"label-caps": ["12px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500"}], "headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600"}], "body-base": ["16px", {lineHeight: "24px", fontWeight: "400"}], "headline-xl": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}], "body-sm": ["14px", {lineHeight: "20px", fontWeight: "400"}], "ai-monospaced": ["14px", {lineHeight: "22px", fontWeight: "400"}], "headline-lg-mobile": ["24px", {lineHeight: "32px", fontWeight: "600"}]}}}};</script>
+<style>
+        body {
+            background-color: #050505;
+            color: #e5e2e1;
+        }
+        
+        .glass-panel {
+            background-color: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-panel-active {
+            background-color: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 20px rgba(0, 219, 233, 0.05);
+        }
+        
+        .thin-icon {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Hide scrollbar for chat */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col font-body-base">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-container-margin-mobile h-16 bg-background/80 backdrop-blur-xl border-b border-white/10 flat no shadows">
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors hover:bg-white/5 transition-all p-2 rounded-full Active: opacity-80 scale-95 transition-all">
+<span class="material-symbols-outlined thin-icon">menu</span>
+</button>
+<h1 class="font-label-caps text-label-caps tracking-widest text-primary-fixed-dim uppercase">PathPilotAI</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-on-surface-variant hover:text-on-surface transition-colors hover:bg-white/5 transition-all p-2 rounded-full Active: opacity-80 scale-95 transition-all">
+<span class="material-symbols-outlined thin-icon" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-on-surface transition-colors hover:bg-white/5 transition-all p-2 rounded-full Active: opacity-80 scale-95 transition-all">
+<span class="material-symbols-outlined thin-icon" data-icon="settings">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden ml-2 border border-white/10">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A futuristic, highly detailed close-up portrait of a digital avatar for a premium travel app. The avatar features sleek, minimalist cybernetic details, illuminated by soft, cool-toned blue and teal rim lighting against a deep obsidian black background. The style is hyper-realistic and high-end, conveying a sense of quiet confidence and advanced technology." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgGvye-DnbyMIgReb1O-AT_3V8av-jZ4RmEpAS5ZxjPXUmNbHUpcQNDqU0Y2ajeWD0MDBkso79D6kI5I6v7WVT6SEJQYP5VNIOde32l_VhbQuGDwqbHIYuj2Wr769lma8_wOEHzMsejvigAsA68dDw37jflOrw6A65nEHuyJXdp25HgU41O21LuQFSAawKRiOlSPH5QeHr-7PETimYMe1WmiTSyev3wZDNYPhf3Wkv_a0jPmbQm8rOgA"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow flex flex-col pt-[80px] pb-[80px] px-container-margin-mobile gap-stack-gap-md max-w-3xl mx-auto w-full relative z-10">
+<!-- Search Configuration Card -->
+<section class="glass-panel rounded-xl p-stack-gap-sm flex flex-col gap-4 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary-fixed-dim/5 to-transparent opacity-50 pointer-events-none"></div>
+<div class="flex flex-col sm:flex-row gap-3 relative z-10">
+<!-- From / To -->
+<div class="flex-1 flex flex-col sm:flex-row gap-2 bg-surface-container-low rounded-lg p-1 border border-white/5">
+<div class="flex-1 relative">
+<input class="w-full bg-transparent border-none text-on-surface font-label-caps focus:ring-1 focus:ring-primary-fixed-dim rounded-md py-2 px-3 pl-10" placeholder="Origin" type="text" value="SFO"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm thin-icon">flight_takeoff</span>
+</div>
+<div class="hidden sm:flex items-center justify-center px-2">
+<span class="material-symbols-outlined text-primary-fixed-dim/50 thin-icon text-sm">arrow_forward</span>
+</div>
+<div class="flex-1 relative border-t border-white/5 sm:border-t-0 sm:border-l sm:border-white/5">
+<input class="w-full bg-transparent border-none text-on-surface font-label-caps focus:ring-1 focus:ring-primary-fixed-dim rounded-md py-2 px-3 pl-10" placeholder="Destination" type="text" value="TYO"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm thin-icon">flight_land</span>
+</div>
+</div>
+</div>
+<div class="flex flex-row justify-between items-center relative z-10">
+<!-- Date -->
+<div class="relative bg-surface-container-low rounded-lg border border-white/5 p-1 w-1/2">
+<input class="w-full bg-transparent border-none text-on-surface font-label-caps focus:ring-1 focus:ring-primary-fixed-dim rounded-md py-2 px-3 pl-10" placeholder="Dates" type="text" value="Oct 12 - Oct 20"/>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm thin-icon">calendar_month</span>
+</div>
+<!-- Mode Selectors -->
+<div class="flex gap-2">
+<button class="p-2 rounded-lg bg-surface-container-highest border border-primary-fixed-dim/30 text-primary-fixed-dim shadow-[0_0_10px_rgba(0,219,233,0.1)] transition-all">
+<span class="material-symbols-outlined thin-icon">flight</span>
+</button>
+<button class="p-2 rounded-lg hover:bg-white/5 text-on-surface-variant transition-all border border-transparent">
+<span class="material-symbols-outlined thin-icon">train</span>
+</button>
+<button class="p-2 rounded-lg hover:bg-white/5 text-on-surface-variant transition-all border border-transparent">
+<span class="material-symbols-outlined thin-icon">directions_car</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Results Area -->
+<section class="flex flex-col gap-3">
+<!-- Tabs -->
+<div class="flex border-b border-white/10 mb-2">
+<button class="flex-1 py-2 text-center text-primary-fixed-dim border-b-2 border-primary-fixed-dim font-label-caps">
+<span class="material-symbols-outlined align-middle mr-1 text-[18px] thin-icon">flight</span> DEPARTING
+                </button>
+<button class="flex-1 py-2 text-center text-on-surface-variant hover:text-on-surface transition-colors font-label-caps">
+<span class="material-symbols-outlined align-middle mr-1 text-[18px] thin-icon">hotel</span> HOTELS
+                </button>
+<button class="flex-1 py-2 text-center text-on-surface-variant hover:text-on-surface transition-colors font-label-caps">
+<span class="material-symbols-outlined align-middle mr-1 text-[18px] thin-icon">directions_car</span> RENTALS
+                </button>
+</div>
+<!-- Result Card 1 -->
+<div class="glass-panel rounded-xl p-4 flex flex-row items-center justify-between hover:bg-white/5 transition-all cursor-pointer group">
+<div class="flex items-center gap-4 w-2/3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center border border-white/10 shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant thin-icon">airlines</span>
+</div>
+<div class="flex-1 flex flex-col w-full">
+<div class="flex justify-between items-end w-full mb-1">
+<span class="font-label-caps text-on-surface">10:30 AM</span>
+<span class="font-label-caps text-on-surface">2:15 PM</span>
+</div>
+<!-- Route Line -->
+<div class="flex items-center w-full px-2">
+<div class="w-2 h-2 rounded-full border border-primary-fixed-dim bg-transparent"></div>
+<div class="flex-1 border-t border-dashed border-white/20 mx-1 relative">
+<span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#050505] px-1 text-[10px] text-on-surface-variant">11h 45m</span>
+</div>
+<div class="w-2 h-2 rounded-full bg-primary-fixed-dim"></div>
+</div>
+<div class="flex justify-between items-start w-full mt-1">
+<span class="text-[10px] text-on-surface-variant">SFO</span>
+<span class="text-[10px] text-on-surface-variant">Non-stop</span>
+<span class="text-[10px] text-on-surface-variant">TYO</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-headline-lg-mobile text-on-surface">$845</span>
+<span class="text-[10px] text-primary-fixed-dim uppercase tracking-wider group-hover:underline">Select</span>
+</div>
+</div>
+<!-- Result Card 2 -->
+<div class="glass-panel rounded-xl p-4 flex flex-row items-center justify-between hover:bg-white/5 transition-all cursor-pointer group">
+<div class="flex items-center gap-4 w-2/3">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center border border-white/10 shrink-0">
+<span class="material-symbols-outlined text-on-surface-variant thin-icon">airlines</span>
+</div>
+<div class="flex-1 flex flex-col w-full">
+<div class="flex justify-between items-end w-full mb-1">
+<span class="font-label-caps text-on-surface">1:00 PM</span>
+<span class="font-label-caps text-on-surface">5:45 PM</span>
+</div>
+<!-- Route Line -->
+<div class="flex items-center w-full px-2">
+<div class="w-2 h-2 rounded-full border border-outline bg-transparent"></div>
+<div class="flex-1 border-t border-dashed border-white/20 mx-1 relative">
+<span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-[#050505] px-1 text-[10px] text-error">12h 45m (1 stop)</span>
+</div>
+<div class="w-2 h-2 rounded-full border border-outline bg-transparent"></div>
+</div>
+<div class="flex justify-between items-start w-full mt-1">
+<span class="text-[10px] text-on-surface-variant">SFO</span>
+<span class="text-[10px] text-on-surface-variant">1 stop HNL</span>
+<span class="text-[10px] text-on-surface-variant">TYO</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col items-end shrink-0">
+<span class="font-headline-lg-mobile text-on-surface">$720</span>
+<span class="text-[10px] text-primary-fixed-dim uppercase tracking-wider group-hover:underline">Select</span>
+</div>
+</div>
+</section>
+<!-- AI Chat Interface (Bottom Half) -->
+<section class="glass-panel rounded-xl flex-grow flex flex-col overflow-hidden relative min-h-[300px]">
+<!-- Subtle gradient background for AI area -->
+<div class="absolute inset-0 bg-gradient-to-t from-secondary-container/5 to-transparent pointer-events-none"></div>
+<div class="p-4 border-b border-white/5 flex items-center gap-2 z-10 bg-[#050505]/50">
+<span class="material-symbols-outlined text-secondary-fixed-dim thin-icon text-lg">auto_awesome</span>
+<span class="font-label-caps text-secondary-fixed-dim uppercase">Voyager AI</span>
+</div>
+<!-- Messages Area -->
+<div class="flex-grow p-4 overflow-y-auto no-scrollbar flex flex-col gap-4 z-10">
+<!-- AI Message -->
+<div class="flex flex-col items-start max-w-[85%]">
+<span class="text-[10px] text-on-surface-variant mb-1 ml-2">Voyager AI</span>
+<div class="glass-panel rounded-2xl rounded-tl-sm p-3 border-l-2 border-l-secondary-fixed-dim">
+<p class="font-ai-monospaced text-sm text-on-surface">I found 12 flights matching your criteria. The non-stop option at 10:30 AM seems most efficient. Would you like me to book it, or check hotel availability in Tokyo first?</p>
+</div>
+</div>
+<!-- User Message -->
+<div class="flex flex-col items-end self-end max-w-[85%]">
+<div class="bg-gradient-to-r from-surface-container-high to-surface-container rounded-2xl rounded-tr-sm p-3 border border-white/5">
+<p class="font-body-sm text-on-surface">Let's check hotels in Shinjuku first. Nothing over $300/night.</p>
+</div>
+</div>
+<!-- AI Message (Typing...) -->
+<div class="flex flex-col items-start max-w-[85%] opacity-70">
+<span class="text-[10px] text-on-surface-variant mb-1 ml-2">Voyager AI</span>
+<div class="glass-panel rounded-2xl rounded-tl-sm p-3 border-l-2 border-l-secondary-fixed-dim flex items-center gap-1 h-10">
+<div class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim animate-bounce"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim animate-bounce" style="animation-delay: 0.1s"></div>
+<div class="w-1.5 h-1.5 rounded-full bg-secondary-fixed-dim animate-bounce" style="animation-delay: 0.2s"></div>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-3 z-10 bg-[#050505]/80 backdrop-blur-md border-t border-white/5">
+<div class="bg-surface-container-low rounded-full border border-white/10 flex items-center px-2 py-1">
+<button class="p-2 text-on-surface-variant hover:text-primary-fixed-dim transition-colors rounded-full">
+<span class="material-symbols-outlined thin-icon">mic</span>
+</button>
+<input class="flex-grow bg-transparent border-none text-on-surface font-body-sm focus:ring-0 px-2 placeholder:text-on-surface-variant/50" placeholder="Type a message or command..." type="text"/>
+<button class="p-2 bg-primary-fixed-dim text-[#050505] rounded-full hover:bg-primary-fixed transition-colors ml-2">
+<span class="material-symbols-outlined thin-icon text-sm">send</span>
+</button>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="lg:hidden fixed bottom-0 w-full z-50 flex justify-around items-center h-16 px-4 bg-background/90 backdrop-blur-md rounded-t-xl border-t border-white/10 shadow-[0_-4px_20px_rgba(0,0,0,0.5)]">
+<button class="flex flex-col items-center justify-center text-primary-fixed-dim tap-highlight-none active:scale-90 transition-all active:bg-white/10 w-16 h-full">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="font-label-caps text-label-caps text-primary-fixed-dim">Search</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant tap-highlight-none active:scale-90 transition-all active:bg-white/10 w-16 h-full hover:text-on-surface">
+<span class="material-symbols-outlined mb-1">travel_explore</span>
+<span class="font-label-caps text-label-caps">Trips</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant tap-highlight-none active:scale-90 transition-all active:bg-white/10 w-16 h-full hover:text-on-surface">
+<span class="material-symbols-outlined mb-1">forum</span>
+<span class="font-label-caps text-label-caps">AI Chat</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant tap-highlight-none active:scale-90 transition-all active:bg-white/10 w-16 h-full hover:text-on-surface">
+<span class="material-symbols-outlined mb-1">account_circle</span>
+<span class="font-label-caps text-label-caps">Account</span>
+</button>
+</nav>
+</body></html>
