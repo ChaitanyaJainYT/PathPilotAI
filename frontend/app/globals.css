@@ -1,26 +1,185 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/container-queries";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* =========================================
+   TAILWIND V4 THEME CONFIGURATION
+   ========================================= */
+@theme {
+  /* Colors */
+  --color-error: #ffb4ab;
+  --color-tertiary-container: #00a574;
+  --color-tertiary-fixed-dim: #45dfa4;
+  --color-outline: #8d90a0;
+  --color-on-secondary-fixed-variant: #5a00c6;
+  --color-secondary: #d2bbff;
+  --color-on-background: #dce2f6;
+  --color-secondary-fixed-dim: #d2bbff;
+  --color-surface-container-lowest: #070e1c;
+  --color-on-primary-container: #00236d;
+  --color-primary-fixed: #dce1ff;
+  --color-secondary-fixed: #eaddff;
+  --color-inverse-surface: #dce2f6;
+  --color-on-error: #690005;
+  --color-tertiary: #45dfa4;
+  --color-outline-variant: #434654;
+  --color-surface-container: #19202e;
+  --color-secondary-container: #6001d1;
+  --color-on-tertiary: #003825;
+  --color-on-primary-fixed: #00164d;
+  --color-on-secondary: #3f008e;
+  --color-surface-container-highest: #2e3544;
+  --color-on-tertiary-fixed: #002114;
+  --color-surface-tint: #b5c4ff;
+  --color-on-primary-fixed-variant: #003cad;
+  --color-on-primary: #00297b;
+  --color-surface-bright: #323949;
+  --color-primary: #b5c4ff;
+  --color-primary-fixed-dim: #b5c4ff;
+  --color-error-container: #93000a;
+  --color-surface-variant: #2e3544;
+  --color-on-secondary-fixed: #25005a;
+  --color-inverse-on-surface: #2a3040;
+  --color-on-error-container: #ffdad6;
+  --color-background: #0c1321;
+  --color-on-tertiary-fixed-variant: #005137;
+  --color-primary-container: #648aff;
+  --color-surface-dim: #0c1321;
+  --color-on-tertiary-container: #003120;
+  --color-on-surface: #dce2f6;
+  --color-inverse-primary: #1a53d6;
+  --color-on-surface-variant: #c3c5d7;
+  --color-surface-container-high: #232a39;
+  --color-tertiary-fixed: #68fcbf;
+  --color-surface-container-low: #151b2a;
+  --color-on-secondary-container: #c9aeff;
+  --color-surface: #0c1321;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Spacing */
+  --spacing-container-margin-mobile: 20px;
+  --spacing-stack-gap-lg: 40px;
+  --spacing-stack-gap-md: 24px;
+  --spacing-container-margin-desktop: 80px;
+  --spacing-base: 8px;
+  --spacing-stack-gap-sm: 12px;
+  --spacing-gutter-desktop: 24px;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Font Families */
+  --font-label-caps: "JetBrains Mono", monospace;
+  --font-headline-lg: "Geist", sans-serif;
+  --font-body-base: "Geist", sans-serif;
+  --font-headline-xl: "Geist", sans-serif;
+  --font-body-sm: "Geist", sans-serif;
+  --font-ai-monospaced: "JetBrains Mono", monospace;
+  --font-headline-lg-mobile: "Geist", sans-serif;
+  --font-headline: "Geist", sans-serif;
+  --font-display: "Geist", sans-serif;
+  --font-body: "Geist", sans-serif;
+  --font-label: "Jetbrains Mono", monospace;
+
+  /* Animations */
+  --animate-shimmer: shimmer 1.5s infinite;
+  
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* =========================================
+   CUSTOM TYPOGRAPHY UTILITIES
+   ========================================= */
+@utility text-label-caps {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+@utility text-headline-lg {
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+@utility text-body-base {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+}
+@utility text-headline-xl {
+  font-size: 48px;
+  line-height: 56px;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+@utility text-body-sm {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+@utility text-ai-monospaced {
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+}
+@utility text-headline-lg-mobile {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+
+/* =========================================
+   BASE STYLES & COMPONENTS
+   ========================================= */
+@layer base {
+  body {
+    background-color: #050505;
+    color: #e5e2e1;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .glass-panel-active {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(0, 219, 233, 0.2);
+    box-shadow: 0 0 40px rgba(0, 219, 233, 0.05);
+  }
+
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+  }
+
+  .nav-icon {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  }
+  .nav-icon.active {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+}
+
+@layer utilities {
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
 }
