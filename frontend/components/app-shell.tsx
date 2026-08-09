@@ -11,10 +11,11 @@ export default function AppShell({ children }: { children: ReactNode }) {
     <>
       {/* SideNavBar (Desktop) — collapsible to icon rail */}
       <section
-        className={`hidden lg:flex flex-col h-screen fixed left-0 top-0 p-stack-gap-md bg-surface-container-low/95 backdrop-blur-lg border-r border-white/5 shadow-2xl z-40 animate-fade-up overflow-hidden whitespace-nowrap transition-[width] duration-300 ease-out ${
+        className={`hidden lg:flex flex-col h-screen fixed left-0 top-0 bg-surface-container-low/95 backdrop-blur-lg border-r border-white/5 shadow-2xl z-40 animate-fade-up overflow-hidden whitespace-nowrap transition-[width] duration-300 ease-out @container ${
           leftOpen ? "w-64" : "w-20"
         }`}
       >
+        <div className="flex flex-col flex-1 p-stack-gap-md">
         <div className="flex items-center justify-between gap-2 mb-stack-gap-lg px-2">
           {leftOpen ? (
             <>
@@ -42,43 +43,35 @@ export default function AppShell({ children }: { children: ReactNode }) {
 
         <div className="flex-1 flex flex-col gap-2">
           <a
-            className={`flex items-center gap-3 px-4 py-3 bg-primary-container text-on-primary-container rounded-lg shadow-[0_0_15px_rgba(0,219,233,0.15)] scale-102 transition-transform duration-300 font-body-sm text-body-sm ${
-              leftOpen ? "" : "justify-center"
-            }`}
+            className="flex items-center gap-3 py-3 bg-primary-container text-on-primary-container rounded-lg shadow-[0_0_15px_rgba(0,219,233,0.15)] scale-102 transition-transform duration-300 font-body-sm text-body-sm px-0 justify-center @min-[5rem]:px-4 @min-[5rem]:justify-start"
             href="#"
           >
             <span className="material-symbols-outlined nav-icon active text-[20px]" data-icon="search">search</span>
-            {leftOpen && <span>Search</span>}
+            <span className="hidden @min-[5rem]:inline">Search</span>
           </a>
           <a
-            className={`flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 rounded-lg hover:backdrop-brightness-125 transition-all font-body-sm text-body-sm active:scale-[0.97] ${
-              leftOpen ? "" : "justify-center"
-            }`}
+            className="flex items-center gap-3 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 rounded-lg hover:backdrop-brightness-125 transition-all font-body-sm text-body-sm active:scale-[0.97] px-0 justify-center @min-[5rem]:px-4 @min-[5rem]:justify-start"
             href="#"
             data-sfx="click"
           >
             <span className="material-symbols-outlined nav-icon text-[20px]" data-icon="flight">flight</span>
-            {leftOpen && <span>Flights</span>}
+            <span className="hidden @min-[5rem]:inline">Flights</span>
           </a>
           <a
-            className={`flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 rounded-lg hover:backdrop-brightness-125 transition-all font-body-sm text-body-sm active:scale-[0.97] ${
-              leftOpen ? "" : "justify-center"
-            }`}
+            className="flex items-center gap-3 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 rounded-lg hover:backdrop-brightness-125 transition-all font-body-sm text-body-sm active:scale-[0.97] px-0 justify-center @min-[5rem]:px-4 @min-[5rem]:justify-start"
             href="#"
             data-sfx="click"
           >
             <span className="material-symbols-outlined nav-icon text-[20px]" data-icon="train">train</span>
-            {leftOpen && <span>Trains</span>}
+            <span className="hidden @min-[5rem]:inline">Trains</span>
           </a>
           <a
-            className={`flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 rounded-lg hover:backdrop-brightness-125 transition-all font-body-sm text-body-sm active:scale-[0.97] ${
-              leftOpen ? "" : "justify-center"
-            }`}
+            className="flex items-center gap-3 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 rounded-lg hover:backdrop-brightness-125 transition-all font-body-sm text-body-sm active:scale-[0.97] px-0 justify-center @min-[5rem]:px-4 @min-[5rem]:justify-start"
             href="#"
             data-sfx="click"
           >
             <span className="material-symbols-outlined nav-icon text-[20px]" data-icon="directions_car">directions_car</span>
-            {leftOpen && <span>Cars</span>}
+            <span className="hidden @min-[5rem]:inline">Cars</span>
           </a>
         </div>
 
@@ -116,6 +109,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
             {leftOpen && <span>Logout</span>}
           </a>
         </div>
+      </div>
       </section>
 
       {/* Main Content Canvas (margin tracks the sidebar rail) */}
