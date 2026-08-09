@@ -85,6 +85,71 @@ export default function RootLayout({
           {children}
         </main>
 
+        {/* AI Chat right sidebar (Desktop Only) */}
+        <aside className="hidden lg:flex w-[400px] border-l border-white/5 bg-surface-container-low/30 backdrop-blur-sm flex-col relative z-20 shadow-[-20px_0_40px_rgba(0,0,0,0.3)]">
+          <div className="p-4 border-b border-white/5 flex items-center justify-between bg-background/50 backdrop-blur-md">
+            <div className="flex items-center gap-2">
+              <span className="material-symbols-outlined text-primary-fixed-dim" data-icon="auto_awesome">
+                auto_awesome
+              </span>
+              <h2 className="font-body-base font-semibold text-on-surface">PathPilotAI Assistant</h2>
+            </div>
+            <button className="text-on-surface-variant hover:text-on-surface transition-colors">
+              <span className="material-symbols-outlined text-[20px]">more_horiz</span>
+            </button>
+          </div>
+
+          <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-6 custom-scrollbar">
+            {/* AI Message */}
+            <div className="flex flex-col gap-1 items-start max-w-[85%]">
+              <div className="glass-panel p-4 rounded-2xl rounded-tl-sm border-l-2 border-l-primary-fixed-dim">
+                <p className="font-ai-monospaced text-ai-monospaced text-on-surface">
+                  I found 12 flights matching your criteria for Tokyo. The quickest is a 14h 20m direct flight on ANA. Would you like to see premium economy options?
+                </p>
+              </div>
+              <span className="text-[10px] text-on-surface-variant font-label-caps ml-2">10:42 AM</span>
+            </div>
+
+            {/* User Message */}
+            <div className="flex flex-col gap-1 items-end self-end max-w-[85%]">
+              <div className="bg-secondary-container/20 border border-secondary-container/30 p-4 rounded-2xl rounded-tr-sm">
+                <p className="font-body-sm text-body-sm text-on-surface">
+                  No, let's stick to economy. But can you find options that land before 3 PM local time?
+                </p>
+              </div>
+              <span className="text-[10px] text-on-surface-variant font-label-caps mr-2">10:45 AM</span>
+            </div>
+
+            {/* AI Message Processing */}
+            <div className="flex flex-col gap-1 items-start max-w-[85%]">
+              <div className="glass-panel p-4 rounded-2xl rounded-tl-sm border-l-4 border-l-primary-fixed-dim flex items-center gap-2">
+                <span className="w-1.5 h-1.5 bg-primary-fixed-dim rounded-full animate-bounce" style={{ animationDelay: "0s" }}></span>
+                <span className="w-1.5 h-1.5 bg-primary-fixed-dim rounded-full animate-bounce" style={{ animationDelay: "0.15s" }}></span>
+                <span className="w-1.5 h-1.5 bg-primary-fixed-dim rounded-full animate-bounce" style={{ animationDelay: "0.3s" }}></span>
+              </div>
+            </div>
+          </div>
+
+          {/* Chat Input Area */}
+          <div className="p-4 border-t border-white/5 bg-background/80 backdrop-blur-md">
+            <div className="relative glass-panel rounded-xl overflow-hidden focus-within:border-primary-fixed-dim/50 transition-all">
+              <textarea
+                className="w-full bg-transparent border-none text-on-surface font-body-sm text-body-sm p-4 pr-24 resize-none outline-none placeholder:text-on-surface-variant/50 custom-scrollbar"
+                placeholder="Ask PathPilotAI to refine your trip..."
+                rows={2}
+              ></textarea>
+              <div className="absolute right-2 bottom-2 flex items-center gap-2">
+                <button className="p-2 text-on-surface-variant hover:text-primary-fixed-dim transition-colors rounded-full hover:bg-white/5">
+                  <span className="material-symbols-outlined text-[20px]">attach_file</span>
+                </button>
+                <button className="p-2 bg-primary-fixed-dim text-[#050505] rounded-full hover:brightness-110 transition-all flex items-center justify-center shadow-[0_0_15px_rgba(0,219,233,0.3)]">
+                  <span className="material-symbols-outlined text-[18px]">send</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+
         {/* BottomNavBar (Mobile Only) */}
         <nav className="lg:hidden fixed bottom-0 w-full z-50 flex justify-around items-center h-16 px-4 bg-background/90 backdrop-blur-md rounded-t-xl border-t border-white/10 shadow-[0_-4px_20px_rgba(0,0,0,0.5)] pb-safe">
           <a className="flex flex-col items-center justify-center text-primary-fixed-dim tap-highlight-none active:scale-90 transition-all active:bg-white/10 w-full h-full" href="#">

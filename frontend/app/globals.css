@@ -135,6 +135,7 @@
 @layer base {
   body {
     background-color: #050505;
+    background: radial-gradient(circle at 50% 0%, #202d52 0%, #050505 100%);
     color: #e5e2e1;
   }
 }
